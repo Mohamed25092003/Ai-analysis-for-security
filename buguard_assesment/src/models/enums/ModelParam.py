@@ -1,0 +1,5 @@
+from enum import Enum
+
+class ModelParam(Enum):
+    temperature = 0.0
+    top_p = 1.0

@@ -5,11 +5,18 @@ from models.schemas.DataSchema import DataSchema
 import ipaddress
 from models.db.AssetModel import  Asset
 from datetime import datetime
+import os
 
 class PreprocessingController(BaseController):
     def __init__(self):
         super().__init__()
-    
+
+ 
+    def check_file_extension(self, file_path: str) -> bool:
+        _, ext = os.path.splitext(file_path)
+        print(f"Extension: {ext}")
+        return ext.lower() in [".json"]
+
     def preprocess_data(self, data):
         validated_data = []
         for item in data:

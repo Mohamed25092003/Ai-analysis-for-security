@@ -14,7 +14,8 @@ bugaurd_import = APIRouter(
 async def import_assets(
     file: UploadFile = File(...)
 ):
-
+    if not (preprocessing_controller.check_file_extension(file.filename)):
+        return JSONResponse(content={"error": "Invalid file type. Please upload a valid JSON file."}, status_code=400)
     content = await file.read()
 
     data = json.loads(content)
